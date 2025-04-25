@@ -4,18 +4,21 @@ package main
 import (
 	"fmt"
 	"os"
+	"strings"
 )
 
-func greet(name string) string { return "hello, " + name }
-
 func main() {
-	if len(os.Args) > 1 && os.Args[1] == "--version" {
+	args := os.Args[1:]
+	if len(args) == 0 {
+		fmt.Println("Lithos: prototype ready")
+		return
+	}
+	switch args[0] {
+	case "--version":
 		fmt.Println("Lithos 0.1.0-proto")
-		return
+	case "words":
+		fmt.Println(countWords(strings.Join(args[1:], " ")))
+	default:
+		fmt.Println("hello, " + args[0])
 	}
-	if len(os.Args) > 1 {
-		fmt.Println(greet(os.Args[1]))
-		return
-	}
-	fmt.Println("Lithos: prototype ready")
 }
