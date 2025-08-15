@@ -1,4 +1,5 @@
 // Lithos prototype entry point (the document database).
+// prototype entry point for Lithos
 package main
 
 import (
