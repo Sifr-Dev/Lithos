@@ -1,0 +1,8 @@
+bin/
+lithosd
+lithos
+lithos-bench
+lithos-data/
+.bench-data/
+*.prof
+*.test
