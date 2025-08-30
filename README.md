@@ -297,7 +297,9 @@ the numbers above use XFS so `fsync` costs are real.
   `system.`, and are at most 120 characters.
 - The WAL is truncated only at checkpoints; with `-sync=never` or a long
   interval, a crash loses the un-fsynced window by definition.
-- Regex uses Go's RE2 syntax, not PCRE.
+- Regex uses Go's RE2 syntax, not PCRE. Filter validation is lazy: an unknown
+  operator or invalid regex is reported when a document is examined, so an
+  empty collection can accept a filter that MongoDB would reject.
 - Single process only: no file locking to prevent two `lithosd` instances from
   opening the same data directory.
 

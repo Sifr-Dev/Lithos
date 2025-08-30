@@ -450,6 +450,23 @@ func TestUniqueAndSparseIndexes(t *testing.T) {
 	if _, err := s.InsertOne(bson.D(bson.F("_id", int32(5)))); err != nil {
 		t.Fatalf("sparse index should skip missing field: %v", err)
 	}
+	// Compound unique index: whole-key uniqueness.
+	c3, _ := e.GetOrCreateDatabase("test")
+	comp, _ := c3.GetOrCreateCollection("compound")
+	mustInsert(t, comp,
+		bson.D(bson.F("_id", int32(1)), bson.F("a", int32(1)), bson.F("b", int32(1))),
+		bson.D(bson.F("_id", int32(2)), bson.F("a", int32(1)), bson.F("b", int32(2))),
+	)
+	if _, err := comp.CreateIndex(IndexSpec{Name: "a_1_b_1", Keys: bson.D(bson.F("a", int32(1)), bson.F("b", int32(1))), Unique: true}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := comp.InsertOne(bson.D(bson.F("_id", int32(3)), bson.F("a", int32(1)), bson.F("b", int32(1)))); err == nil || AsError(err).Code != CodeDuplicateKey {
+		t.Fatalf("expected compound duplicate key, got %v", err)
+	}
+	if _, err := comp.InsertOne(bson.D(bson.F("_id", int32(4)), bson.F("a", int32(1)), bson.F("b", int32(3)))); err != nil {
+		t.Fatalf("compound unique rejected a distinct key: %v", err)
+	}
+
 	infos := s.ListIndexes()
 	var entries int
 	for _, i := range infos {
