@@ -1,3 +1,5 @@
+<img src="assets/negative-mark.svg" alt="Negative" width="64" />
+
 # Lithos
 
 A document database written in Go with an in-repo BSON codec, CRC-protected WAL,
@@ -7,6 +9,10 @@ and a small MongoDB OP_MSG wire subset.
 [![CI](https://github.com/Sifr-Dev/Lithos/actions/workflows/ci.yml/badge.svg)](https://github.com/Sifr-Dev/Lithos/actions/workflows/ci.yml)
 ![Go](https://img.shields.io/badge/go-1.24%2B-00ADD8)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
+**Languages:** English | [العربية](README.ar.md)
+
+Negative — SIFR Engineering Renaissance
 
 ## What it is
 
