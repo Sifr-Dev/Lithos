@@ -1,3 +1,5 @@
+<div dir="rtl" align="right">
+
 <img src="assets/negative-mark.svg" alt="Negative" width="64" />
 
 # Lithos
@@ -171,10 +173,10 @@ lithos-data/
 إلى ثلاثة برامج تنفيذية في `bin/`:
 
 ```sh
-make build     # ينتج bin/lithosd و bin/lithos و bin/lithos-bench
-make race      # go test -race ./...
-make run       # يبني ويشغّل lithosd بالعنوان الافتراضي
-make help      # قائمة الأهداف
+make build
+make race
+make run
+make help
 ```
 
 | الهدف | الأمر |
@@ -303,12 +305,12 @@ docs, err := c.Find("app", "users", client.FindOptions{
 
 ## التحقق
 
-نُفِّذت الأوامر التالية على هذه الآلة في 2025-06-13 (Go 1.27.4، Linux):
+نُفِّذت الأوامر التالية على هذه الآلة في 2025-06-21 (Go 1.27.4، Linux):
 
 ```sh
-go build ./...            # نجح
-go vet ./...              # نجح
-gofmt -l .                # لا مخرجات
+go build ./...
+go vet ./...
+gofmt -l .
 go test -race -count=1 ./...
 ```
 
@@ -493,3 +495,5 @@ Microbenchmarks في Go (`Benchmark*`، 20,000 مستند، `sync=never`): إد�
 ## الترخيص
 
 MIT. راجع [`LICENSE`](LICENSE).
+
+</div>
