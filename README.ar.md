@@ -159,7 +159,7 @@ make build
 
 ترتيب الملفات على القرص:
 
-```
+```text
 lithos-data/
   app/
     users/
@@ -211,7 +211,7 @@ make help
 
 ### أوامر CLI (`lithos`)
 
-```
+```text
 lithos [-addr host:port] <command> [args]
 
   ping
@@ -305,7 +305,7 @@ docs, err := c.Find("app", "users", client.FindOptions{
 
 ## التحقق
 
-نُفِّذت الأوامر التالية على هذه الآلة في 2025-06-21 (Go 1.27.4، Linux):
+نُفِّذت الأوامر التالية على هذه الآلة في 2025-06-27 (Go 1.27.4، Linux):
 
 ```sh
 go build ./...
