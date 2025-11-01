@@ -1,18 +1,20 @@
-<img src="assets/negative-mark.svg" alt="Negative" width="64" />
-
 # Lithos
-
-A document database written in Go with an in-repo BSON codec, CRC-protected WAL,
-checkpoint snapshots, ordered indexes, explainable query planning, aggregation,
-and a small MongoDB OP_MSG wire subset.
 
 [![CI](https://github.com/Sifr-Dev/Lithos/actions/workflows/ci.yml/badge.svg)](https://github.com/Sifr-Dev/Lithos/actions/workflows/ci.yml)
 ![Go](https://img.shields.io/badge/go-1.24%2B-00ADD8)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-**Languages:** English | [العربية](README.ar.md)
+**English** | [العربية](README.ar.md)
 
-Negative — SIFR Engineering Renaissance
+A document database in Go, built to study durability and query planning. It
+stores BSON documents, protects writes with a CRC-checked write-ahead log and
+snapshots, has ordered indexes, explains its query plans, supports aggregation,
+and speaks a small subset of the MongoDB wire protocol (OP_MSG).
+
+Go 1.24 or newer. No Docker, no external services, no third-party Go modules.
+
+It is not MongoDB and not for production. There is no authentication or TLS: do
+not expose it to an untrusted network.
 
 ## What it is
 
@@ -21,9 +23,6 @@ per-database/per-collection files, made durable by an append-only write-ahead
 log with CRC32C framing and checkpoint snapshots. It speaks a deliberately
 narrow subset of MongoDB's OP_MSG wire protocol, so the included Go client and
 simple Mongo-shaped tools can insert, query, index and aggregate over TCP.
-
-It is an engineering study in durability and query planning, not a MongoDB
-replacement. The feature matrix below is the authoritative list of what works.
 
 ## Current capabilities
 
@@ -117,14 +116,19 @@ Everything in this list has a test or a command in this repository.
 | MongoDB drivers | not verified | protocol subset only; tested with the bundled Go client |
 | `$group: {$count: ...}` | Lithos extension | not valid MongoDB syntax; `$sum: 1` also works |
 
-## Quick start
+## Install
 
-Requires Go 1.24 or newer. No Docker, no external services, no third-party Go
-modules.
+From source:
 
 ```sh
-make build
+git clone https://github.com/Sifr-Dev/Lithos.git
+cd Lithos
+make build           # writes bin/lithosd (server) and bin/lithos (client)
+```
 
+## Quick start
+
+```sh
 # Terminal 1
 ./bin/lithosd -dir ./lithos-data -addr 127.0.0.1:27017 -sync always
 
@@ -166,8 +170,6 @@ lithos-data/
 
 ## Verification
 
-Commands were run on this machine on 2025-05-16.
-
 ```sh
 go build ./...
 go vet ./...
@@ -175,7 +177,7 @@ go test -race ./...
 go test ./... -v          # 40 test functions: 39 run, 1 crash helper skipped in-process
 ```
 
-Observed: `go build`, `go vet` clean; `go test -race ./...` passes for
+`go build` and `go vet` are clean; `go test -race ./...` passes for
 `internal/bson`, `internal/storage`, `internal/engine` and `internal/wire`.
 Counts per file:
 
@@ -309,7 +311,7 @@ the numbers above use XFS so `fsync` costs are real.
 - Single process only: no file locking to prevent two `lithosd` instances from
   opening the same data directory.
 
-## Roadmap (NOT IMPLEMENTED)
+## What it does not do
 
 These are explicitly future work, not features:
 
