@@ -273,7 +273,7 @@ the numbers above use XFS so `fsync` costs are real.
 ## Limitations
 
 - **Not MongoDB compatible.** It implements a document model and a wire subset,
-  not MongoDB semantics. Drivers other than the bundled client are unverified.
+  not MongoDB semantics. Drivers other than the bundled client are not tested.
 - No authentication, TLS, users, roles, or network access control. Do not expose
   it to an untrusted network.
 - No transactions, sessions, retryable writes, write concern, read concern,
