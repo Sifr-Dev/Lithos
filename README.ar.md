@@ -133,10 +133,10 @@ make build           # ينشئ bin/lithosd (الخادم) وbin/lithos (الع�
 ## البدء السريع
 
 ```sh
-# Terminal 1
+# الطرفية الأولى
 ./bin/lithosd -dir ./lithos-data -addr 127.0.0.1:27017 -sync always
 
-# Terminal 2
+# الطرفية الثانية
 ./bin/lithos ping
 ./bin/lithos insert app users '{"name":"ada","age":36}'
 ./bin/lithos insert app users '{"name":"grace","age":45}'
