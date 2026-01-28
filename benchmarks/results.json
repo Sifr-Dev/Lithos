@@ -1,5 +1,5 @@
 {
-  "generated_at": "2025-05-16T19:04:13Z",
+  "generated_at": "2025-08-26T04:37:01Z",
   "hardware": {
     "cpu": "AMD Ryzen 7 7435HS",
     "logical_cpus": 16,
@@ -17,31 +17,31 @@
     "payload_bytes": 120
   },
   "results": {
-    "insert_docs_per_second": 82566.67901286218,
+    "insert_docs_per_second": 103898.80094705627,
     "indexed_equality": {
-      "p50_us": 33,
-      "p95_us": 45,
+      "p50_us": 21,
+      "p95_us": 35,
       "samples": 300
     },
     "indexed_range_sort_limit": {
-      "p50_us": 46,
-      "p95_us": 93,
+      "p50_us": 31,
+      "p95_us": 56,
       "samples": 300
     },
     "collection_scan": {
-      "p50_us": 3766,
-      "p95_us": 5194,
+      "p50_us": 2482,
+      "p95_us": 3563,
       "samples": 100
     },
     "aggregation": {
-      "p50_us": 5045,
-      "p95_us": 6675,
+      "p50_us": 2961,
+      "p95_us": 4011,
       "samples": 20
     },
-    "update_ops_per_second": 768.1005063813964,
-    "delete_ops_per_second": 809.999127869889,
-    "final_documents": 18096,
-    "data_dir_bytes": 5046349
+    "update_ops_per_second": 804.1469992632111,
+    "delete_ops_per_second": 824.7019753132647,
+    "final_documents": 18000,
+    "data_dir_bytes": 4728093
   },
   "limitations": [
     "single synchronous client over loopback TCP; one writer at a time",
