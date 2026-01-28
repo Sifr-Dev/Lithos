@@ -2,17 +2,17 @@ goos: linux
 goarch: amd64
 pkg: github.com/Sifr-Dev/Lithos/internal/engine
 cpu: AMD Ryzen 7 7435HS                             
-BenchmarkInsertOne-16              	    1000	      5874 ns/op	    1682 B/op	      40 allocs/op
-BenchmarkFindIndexedEquality-16    	    1000	      3565 ns/op	    1072 B/op	      25 allocs/op
-BenchmarkFindCollectionScan-16     	    1000	   3508914 ns/op	 1293016 B/op	   40019 allocs/op
-BenchmarkUpdateOne-16              	    1000	     13924 ns/op	    2280 B/op	      62 allocs/op
-BenchmarkAggregate-16              	    1000	   4447457 ns/op	 1655009 B/op	   56127 allocs/op
+BenchmarkInsertOne-16              	    1000	      9443 ns/op	    1682 B/op	      40 allocs/op
+BenchmarkFindIndexedEquality-16    	    1000	      2632 ns/op	    1072 B/op	      25 allocs/op
+BenchmarkFindCollectionScan-16     	    1000	   2434528 ns/op	 1293023 B/op	   40019 allocs/op
+BenchmarkUpdateOne-16              	    1000	     10668 ns/op	    2280 B/op	      62 allocs/op
+BenchmarkAggregate-16              	    1000	   3076543 ns/op	 1655009 B/op	   56127 allocs/op
 PASS
-ok  	github.com/Sifr-Dev/Lithos/internal/engine	9.063s
+ok  	github.com/Sifr-Dev/Lithos/internal/engine	6.518s
 goos: linux
 goarch: amd64
 pkg: github.com/Sifr-Dev/Lithos/internal/bson
 cpu: AMD Ryzen 7 7435HS                             
-BenchmarkEncode-16    	    1000	       257.2 ns/op	     194 B/op	       2 allocs/op
+BenchmarkEncode-16    	    1000	       188.9 ns/op	     194 B/op	       2 allocs/op
 PASS
 ok  	github.com/Sifr-Dev/Lithos/internal/bson	0.004s
