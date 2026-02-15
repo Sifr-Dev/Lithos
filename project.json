@@ -4,6 +4,6 @@
   "stack": [
     "go"
   ],
-  "status": "experimental",
+  "status": "released",
   "primary_language": "Go"
 }
