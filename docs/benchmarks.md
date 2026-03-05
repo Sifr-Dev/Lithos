@@ -1,6 +1,6 @@
 # Benchmarks
 
-Measured on 2025-09-01 on the machine that builds this repository:
+Measured on 2025-09-10 on the machine that builds this repository:
 
 - AMD Ryzen 7 7435HS, 16 logical CPUs
 - 15 GiB RAM, Linux, XFS on LVM
@@ -8,7 +8,6 @@ Measured on 2025-09-01 on the machine that builds this repository:
 - Data directory on XFS, so `fsync` cost is real
 - 20,000 documents, 120-byte payload, index on `k`
 - Batch size 500, one synchronous client over loopback TCP
-- Seed 42
 - Engine, server and client in one process; each measured operation is a full
   OP_MSG round trip with cursor draining
 
@@ -22,15 +21,15 @@ Raw reports: [results-always.md](../benchmarks/results-always.md),
 
 Every acknowledged write has been fsynced.
 
-| Workload | Operations | Rate | p50 | p95 |
-|---|---:|---:|---:|---:|
-| insertMany, 500 per batch | 20,000 docs | 103,899 docs/s | - | - |
-| indexed equality (`k = value`) | 300 | - | 21 µs | 35 µs |
-| indexed range, sort, limit 10 | 300 | - | 31 µs | 56 µs |
-| collection scan, unindexed `payload =` | 100 | - | 2.48 ms | 3.56 ms |
-| updateOne (`$inc` by `_id`) | 2,000 | 804 ops/s | - | - |
-| deleteOne (by `_id`) | 2,000 | 825 ops/s | - | - |
-| aggregation (`$match` + `$group`) | 20 | - | 2.96 ms | 4.01 ms |
+| Workload | Operations | Elapsed | Rate | p50 | p95 |
+|---|---:|---:|---:|---:|---:|
+| insertMany, 500 per batch | 20,000 docs | 0.235 s | 84,928 docs/s | - | - |
+| indexed equality (`k = value`) | 300 | - | - | 24 µs | 46 µs |
+| indexed range, sort, limit 10 | 300 | - | - | 38 µs | 76 µs |
+| collection scan, unindexed `payload =` | 100 | - | - | 3.37 ms | 5.12 ms |
+| updateOne (`$inc` by `_id`) | 2,000 | 3.705 s | 540 ops/s | - | - |
+| deleteOne (by `_id`) | 2,000 | 3.523 s | 568 ops/s | - | - |
+| aggregation (`$match` + `$group`) | 20 | - | - | 3.88 ms | 5.24 ms |
 
 Documents after the delete workload: 18,000. Data directory: 4.5 MiB.
 
@@ -38,15 +37,15 @@ Documents after the delete workload: 18,000. Data directory: 4.5 MiB.
 
 The WAL is fsynced every 100 ms.
 
-| Workload | Operations | Rate | p50 | p95 |
-|---|---:|---:|---:|---:|
-| insertMany, 500 per batch | 20,000 docs | 153,923 docs/s | - | - |
-| indexed equality | 300 | - | 20 µs | 29 µs |
-| indexed range, sort, limit 10 | 300 | - | 30 µs | 64 µs |
-| collection scan | 100 | - | 2.55 ms | 3.65 ms |
-| updateOne | 2,000 | 29,861 ops/s | - | - |
-| deleteOne | 2,000 | 38,154 ops/s | - | - |
-| aggregation | 20 | - | 2.72 ms | 4.43 ms |
+| Workload | Operations | Elapsed | Rate | p50 | p95 |
+|---|---:|---:|---:|---:|---:|
+| insertMany, 500 per batch | 20,000 docs | 0.151 s | 132,730 docs/s | - | - |
+| indexed equality | 300 | - | - | 24 µs | 44 µs |
+| indexed range, sort, limit 10 | 300 | - | - | 38 µs | 79 µs |
+| collection scan | 100 | - | - | 4.30 ms | 6.35 ms |
+| updateOne | 2,000 | 0.076 s | 26,165 ops/s | - | - |
+| deleteOne | 2,000 | 0.065 s | 30,624 ops/s | - | - |
+| aggregation | 20 | - | - | 4.93 ms | 8.37 ms |
 
 ## Go microbenchmarks
 
@@ -92,3 +91,6 @@ The dataset and all indexes fit in page cache. This is not a disk-bound
 benchmark, a concurrent benchmark or a multi-node benchmark. One writer is
 active at a time because writes take the per-collection lock. Insert throughput
 excludes index creation.
+
+The host is shared, so absolute rates move between runs. The indexed latency
+range and the gap between indexed lookups and collection scans stay stable.

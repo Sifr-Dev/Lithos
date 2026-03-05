@@ -29,12 +29,15 @@ type latency struct {
 
 type results struct {
 	InsertDocsPerSecond   float64 `json:"insert_docs_per_second"`
+	InsertElapsedSeconds  float64 `json:"insert_elapsed_seconds"`
 	IndexedEquality       latency `json:"indexed_equality"`
 	IndexedRangeSortLimit latency `json:"indexed_range_sort_limit"`
 	CollectionScan        latency `json:"collection_scan"`
 	Aggregation           latency `json:"aggregation"`
 	UpdateOpsPerSecond    float64 `json:"update_ops_per_second"`
+	UpdateElapsedSeconds  float64 `json:"update_elapsed_seconds"`
 	DeleteOpsPerSecond    float64 `json:"delete_ops_per_second"`
+	DeleteElapsedSeconds  float64 `json:"delete_elapsed_seconds"`
 	FinalDocuments        int64   `json:"final_documents"`
 	DataDirBytes          int64   `json:"data_dir_bytes"`
 }
@@ -50,7 +53,6 @@ type config struct {
 	Docs         int    `json:"docs"`
 	BatchSize    int    `json:"batch_size"`
 	WALSync      string `json:"wal_sync"`
-	Seed         int64  `json:"seed"`
 	QuerySamples int    `json:"query_samples"`
 	UpdateOps    int    `json:"update_ops"`
 	DeleteOps    int    `json:"delete_ops"`
@@ -121,7 +123,6 @@ func main() {
 			Docs:         *docs,
 			BatchSize:    *batch,
 			WALSync:      mode.String(),
-			Seed:         42,
 			QuerySamples: *queries,
 			UpdateOps:    *updates,
 			DeleteOps:    *deletes,
@@ -168,6 +169,7 @@ func run(rep *report, c *client.Client, dataDir string, docs, queries, updates, 
 	}
 	elapsed := time.Since(start)
 	rep.Results.InsertDocsPerSecond = float64(docs) / elapsed.Seconds()
+	rep.Results.InsertElapsedSeconds = elapsed.Seconds()
 
 	if err := c.CreateIndex("bench", "docs", "k_1", bson.D(bson.F("k", int32(1))), false, false); err != nil {
 		fatal(err)
@@ -245,7 +247,9 @@ func run(rep *report, c *client.Client, dataDir string, docs, queries, updates, 
 			fatal(err)
 		}
 	}
-	rep.Results.UpdateOpsPerSecond = float64(updates) / time.Since(start).Seconds()
+	updateElapsed := time.Since(start)
+	rep.Results.UpdateOpsPerSecond = float64(updates) / updateElapsed.Seconds()
+	rep.Results.UpdateElapsedSeconds = updateElapsed.Seconds()
 
 	start = time.Now()
 	for i := 0; i < deletes; i++ {
@@ -253,7 +257,9 @@ func run(rep *report, c *client.Client, dataDir string, docs, queries, updates, 
 			fatal(err)
 		}
 	}
-	rep.Results.DeleteOpsPerSecond = float64(deletes) / time.Since(start).Seconds()
+	deleteElapsed := time.Since(start)
+	rep.Results.DeleteOpsPerSecond = float64(deletes) / deleteElapsed.Seconds()
+	rep.Results.DeleteElapsedSeconds = deleteElapsed.Seconds()
 
 	n, err := c.Count("bench", "docs", nil)
 	if err != nil {
@@ -327,12 +333,12 @@ func markdown(rep report) string {
 	fmt.Fprintf(&b, "- Data directory size after run: %s\n\n", humanBytes(r.DataDirBytes))
 	fmt.Fprintf(&b, "| workload | operations | elapsed | rate | p50 | p95 |\n")
 	fmt.Fprintf(&b, "|---|---:|---:|---:|---:|---:|\n")
-	fmt.Fprintf(&b, "| insertMany | %d docs | - | %.0f docs/s | - | - |\n", rep.Config.Docs, r.InsertDocsPerSecond)
+	fmt.Fprintf(&b, "| insertMany | %d docs | %s | %.0f docs/s | - | - |\n", rep.Config.Docs, seconds(r.InsertElapsedSeconds), r.InsertDocsPerSecond)
 	fmt.Fprintf(&b, "| indexed equality (k = value) | %d | - | - | %s | %s |\n", r.IndexedEquality.Samples, micro(r.IndexedEquality.P50US), micro(r.IndexedEquality.P95US))
 	fmt.Fprintf(&b, "| indexed range + sort + limit 10 | %d | - | - | %s | %s |\n", r.IndexedRangeSortLimit.Samples, micro(r.IndexedRangeSortLimit.P50US), micro(r.IndexedRangeSortLimit.P95US))
 	fmt.Fprintf(&b, "| collection scan (unindexed payload =) | %d | - | - | %s | %s |\n", r.CollectionScan.Samples, micro(r.CollectionScan.P50US), micro(r.CollectionScan.P95US))
-	fmt.Fprintf(&b, "| updateOne ($inc by _id) | %d | - | %.0f ops/s | - | - |\n", rep.Config.UpdateOps, r.UpdateOpsPerSecond)
-	fmt.Fprintf(&b, "| deleteOne (by _id) | %d | - | %.0f ops/s | - | - |\n", rep.Config.DeleteOps, r.DeleteOpsPerSecond)
+	fmt.Fprintf(&b, "| updateOne ($inc by _id) | %d | %s | %.0f ops/s | - | - |\n", rep.Config.UpdateOps, seconds(r.UpdateElapsedSeconds), r.UpdateOpsPerSecond)
+	fmt.Fprintf(&b, "| deleteOne (by _id) | %d | %s | %.0f ops/s | - | - |\n", rep.Config.DeleteOps, seconds(r.DeleteElapsedSeconds), r.DeleteOpsPerSecond)
 	fmt.Fprintf(&b, "| aggregation ($match + $group), 20 groups | %d | - | - | %s | %s |\n", r.Aggregation.Samples, micro(r.Aggregation.P50US), micro(r.Aggregation.P95US))
 	fmt.Fprintf(&b, "\nDocuments after deletes: %d.\n\n", r.FinalDocuments)
 	fmt.Fprintf(&b, "## Methodology and limitations\n\n")
@@ -349,6 +355,10 @@ func micro(us int64) string {
 		return fmt.Sprintf("%d µs", us)
 	}
 	return fmt.Sprintf("%.2f ms", float64(us)/1000)
+}
+
+func seconds(s float64) string {
+	return fmt.Sprintf("%.3fs", s)
 }
 
 func humanBytes(n int64) string {

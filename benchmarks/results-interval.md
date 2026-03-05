@@ -1,6 +1,6 @@
 # Lithos benchmark results
 
-- Date: 2025-08-26
+- Date: 2025-09-10
 - Host: AMD Ryzen 7 7435HS, 16 logical CPUs, linux/amd64
 - Go: go1.27.4-X:nodwarf5
 - Mode: in-process engine and server, client over loopback TCP; one synchronous client
@@ -10,13 +10,13 @@
 
 | workload | operations | elapsed | rate | p50 | p95 |
 |---|---:|---:|---:|---:|---:|
-| insertMany | 20000 docs | - | 153923 docs/s | - | - |
-| indexed equality (k = value) | 300 | - | - | 20 µs | 29 µs |
-| indexed range + sort + limit 10 | 300 | - | - | 30 µs | 64 µs |
-| collection scan (unindexed payload =) | 100 | - | - | 2.55 ms | 3.65 ms |
-| updateOne ($inc by _id) | 2000 | - | 29861 ops/s | - | - |
-| deleteOne (by _id) | 2000 | - | 38154 ops/s | - | - |
-| aggregation ($match + $group), 20 groups | 20 | - | - | 2.72 ms | 4.43 ms |
+| insertMany | 20000 docs | 0.151s | 132730 docs/s | - | - |
+| indexed equality (k = value) | 300 | - | - | 24 µs | 44 µs |
+| indexed range + sort + limit 10 | 300 | - | - | 38 µs | 79 µs |
+| collection scan (unindexed payload =) | 100 | - | - | 4.30 ms | 6.35 ms |
+| updateOne ($inc by _id) | 2000 | 0.076s | 26165 ops/s | - | - |
+| deleteOne (by _id) | 2000 | 0.065s | 30624 ops/s | - | - |
+| aggregation ($match + $group), 20 groups | 20 | - | - | 4.93 ms | 8.37 ms |
 
 Documents after deletes: 18000.
 
