@@ -14,10 +14,11 @@ ordered indexes, explains its query plans, runs an aggregation pipeline, and
 answers a subset of the MongoDB OP_MSG wire protocol.
 
 The whole storage path is in this repository: BSON codec, log, recovery,
-indexes, planner, server and client, with no third-party Go modules. That makes
-it useful for reading, testing and measuring a database end to end. It is not
-MongoDB and it is not ready for production. There is no authentication and no
-TLS, so never expose it to an untrusted network.
+indexes, planner, server and client, with no third-party Go modules. It is for
+Go developers who want a compact database to read and run, and for anyone
+studying how a write-ahead log, recovery, ordered indexes and a query planner
+fit together. It is not MongoDB and it is not ready for production. There is no
+authentication and no TLS, so never expose it to an untrusted network.
 
 ## What it is
 
