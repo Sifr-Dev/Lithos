@@ -16,6 +16,7 @@ import (
 const usageText = `usage: lithos [-addr host:port] <command> [arguments]
 
 commands:
+  version
   ping
   insert <db> <coll> <json>
   find <db> <coll> [filter-json] [-sort json] [-projection json] [-limit n] [-skip n] [-batch n]
@@ -33,6 +34,9 @@ commands:
 
 The default address is 127.0.0.1:27017. Documents are printed as extended JSON,
 one per line.`
+
+// version is stamped at build time with -ldflags "-X main.version=<version>".
+var version = "dev"
 
 func main() {
 	args := os.Args[1:]
@@ -52,6 +56,10 @@ func main() {
 	if len(args) == 0 {
 		fmt.Fprintln(os.Stderr, usageText)
 		os.Exit(2)
+	}
+	if len(args) == 1 && (args[0] == "version" || args[0] == "-version" || args[0] == "--version") {
+		fmt.Println(version)
+		return
 	}
 	command, rest := args[0], args[1:]
 
