@@ -16,8 +16,12 @@ import (
 	"github.com/Sifr-Dev/Lithos/internal/wire"
 )
 
+// version is stamped at build time with -ldflags "-X main.version=<version>".
+var version = "dev"
+
 func main() {
 	var (
+		showVersion     = flag.Bool("version", false, "print the version and exit")
 		dir             = flag.String("dir", "./lithos-data", "data directory")
 		addr            = flag.String("addr", "127.0.0.1:27017", "listen address")
 		syncMode        = flag.String("sync", "always", "WAL fsync policy: always, interval or never")
@@ -26,6 +30,10 @@ func main() {
 		checkpointOps   = flag.Int64("checkpoint-ops", 20000, "checkpoint after this many write operations")
 	)
 	flag.Parse()
+	if *showVersion {
+		fmt.Printf("lithosd %s\n", version)
+		return
+	}
 	if flag.NArg() != 0 {
 		fmt.Fprintf(os.Stderr, "lithosd: unexpected arguments: %v\n", flag.Args())
 		os.Exit(2)

@@ -67,19 +67,27 @@ type report struct {
 	Limitations []string `json:"limitations"`
 }
 
+// version is stamped at build time with -ldflags "-X main.version=<version>".
+var version = "dev"
+
 func main() {
 	var (
-		docs     = flag.Int("docs", 20000, "documents to insert")
-		queries  = flag.Int("queries", 300, "query samples")
-		updates  = flag.Int("updates", 2000, "single-document updates")
-		deletes  = flag.Int("deletes", 2000, "single-document deletes")
-		batch    = flag.Int("batch", 500, "insert batch size")
-		syncMode = flag.String("sync", "always", "WAL fsync policy")
-		dir      = flag.String("dir", ".bench-data", "parent data directory")
-		out      = flag.String("out", "", "Markdown output path")
-		jsonOut  = flag.String("json-out", "", "JSON output path")
+		showVersion = flag.Bool("version", false, "print the version and exit")
+		docs        = flag.Int("docs", 20000, "documents to insert")
+		queries     = flag.Int("queries", 300, "query samples")
+		updates     = flag.Int("updates", 2000, "single-document updates")
+		deletes     = flag.Int("deletes", 2000, "single-document deletes")
+		batch       = flag.Int("batch", 500, "insert batch size")
+		syncMode    = flag.String("sync", "always", "WAL fsync policy")
+		dir         = flag.String("dir", ".bench-data", "parent data directory")
+		out         = flag.String("out", "", "Markdown output path")
+		jsonOut     = flag.String("json-out", "", "JSON output path")
 	)
 	flag.Parse()
+	if *showVersion {
+		fmt.Printf("lithos-bench %s\n", version)
+		return
+	}
 
 	mode, err := storage.ParseSyncMode(*syncMode)
 	if err != nil {

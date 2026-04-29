@@ -3,13 +3,15 @@
 BIN_DIR ?= bin
 ADDR ?= 127.0.0.1:27017
 DATA ?= ./lithos-data
+VERSION ?= dev
+LDFLAGS ?= -s -w -X main.version=$(VERSION)
 
 all: build
 
 build:
-	go build -o $(BIN_DIR)/lithosd ./cmd/lithosd
-	go build -o $(BIN_DIR)/lithos ./cmd/lithos
-	go build -o $(BIN_DIR)/lithos-bench ./cmd/lithos-bench
+	CGO_ENABLED=0 go build -trimpath -ldflags '$(LDFLAGS)' -o $(BIN_DIR)/lithosd ./cmd/lithosd
+	CGO_ENABLED=0 go build -trimpath -ldflags '$(LDFLAGS)' -o $(BIN_DIR)/lithos ./cmd/lithos
+	CGO_ENABLED=0 go build -trimpath -ldflags '$(LDFLAGS)' -o $(BIN_DIR)/lithos-bench ./cmd/lithos-bench
 
 test:
 	go test ./...
