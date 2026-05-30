@@ -7,3 +7,4 @@
 /.bench-data/
 *.prof
 *.test
+/packaging/debian/output/
