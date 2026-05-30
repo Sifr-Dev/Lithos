@@ -1,0 +1,25 @@
+Source: lithos
+Section: database
+Priority: optional
+Maintainer: Mohamed Salahy <264395179+mohamedsalahi@users.noreply.github.com>
+Build-Depends: golang-any (>= 2:1.24~)
+Standards-Version: 4.7.0
+Homepage: https://github.com/Sifr-Dev/Lithos
+Vcs-Git: https://github.com/Sifr-Dev/Lithos.git
+Vcs-Browser: https://github.com/Sifr-Dev/Lithos
+Rules-Requires-Root: no
+
+Package: lithos
+Architecture: any
+Description: document database with a BSON codec, WAL and MongoDB OP_MSG subset
+ Lithos is a single-process document database written in Go. It stores BSON
+ documents, protects writes with a CRC-checked write-ahead log and checkpoint
+ snapshots, maintains ordered indexes, explains query plans, runs an
+ aggregation pipeline, and answers a subset of the MongoDB OP_MSG wire
+ protocol.
+ .
+ The package installs three binaries: lithosd (the server), lithos (the
+ command-line client) and lithos-bench (the end-to-end benchmark runner).
+ .
+ Lithos has no authentication and no TLS. Do not expose it to an untrusted
+ network.
