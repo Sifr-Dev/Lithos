@@ -84,7 +84,12 @@ $ dpkg-deb -c packaging/debian/output/lithos_0.2.0_amd64.deb
  -rwxr-xr-x root/root   4047008 ./usr/bin/lithos-bench
  -rwxr-xr-x root/root   4014240 ./usr/bin/lithosd
  ...
-$ root=$(mktemp -d) && dpkg-deb -x ...deb "$root"
+$ root=$(mktemp -d)   # after creating var/lib/dpkg/{info,updates,triggers} and status
+$ dpkg --instdir="$root" --admindir="$root/var/lib/dpkg" \
+    --force-not-root --force-bad-path -i ...deb
+$ dpkg-query --admindir="$root/var/lib/dpkg" \
+    -W -f='${Package} ${Version} ${Status}\n' lithos
+lithos 0.2.0 install ok installed
 $ "$root/usr/bin/lithos" version
 0.2.0
 $ "$root/usr/bin/lithosd" -version
