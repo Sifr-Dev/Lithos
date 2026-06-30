@@ -36,7 +36,7 @@ The default address is 127.0.0.1:27017. Documents are printed as extended JSON,
 one per line.`
 
 // version is stamped at build time with -ldflags "-X main.version=<version>".
-var version = "dev"
+var version = "0.2.0"
 
 func main() {
 	args := os.Args[1:]
