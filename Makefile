@@ -3,7 +3,7 @@
 BIN_DIR ?= bin
 ADDR ?= 127.0.0.1:27017
 DATA ?= ./lithos-data
-VERSION ?= dev
+VERSION ?= 0.2.0
 LDFLAGS ?= -s -w -X main.version=$(VERSION)
 
 all: build

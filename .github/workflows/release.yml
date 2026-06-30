@@ -58,9 +58,12 @@ jobs:
           CGO_ENABLED: "0"
           GOOS: ${{ matrix.goos }}
           GOARCH: ${{ matrix.goarch }}
-          VERSION: ${{ github.ref_name }}
+          TAG: ${{ github.ref_name }}
         run: |
           set -euo pipefail
+
+          # The tag carries a leading "v"; binaries report the bare version.
+          VERSION="${TAG#v}"
 
           binaries="lithosd lithos lithos-bench"
           ext=""
