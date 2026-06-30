@@ -6,6 +6,7 @@
 
 [![CI](https://github.com/Sifr-Dev/Lithos/actions/workflows/ci.yml/badge.svg)](https://github.com/Sifr-Dev/Lithos/actions/workflows/ci.yml)
 ![Go](https://img.shields.io/badge/go-1.24%2B-00ADD8)
+![Version](https://img.shields.io/badge/version-0.2.0-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 [English](README.md) | **العربية**
@@ -194,6 +195,7 @@ lithos-data/
   إعادة القياس.
 - [القيود](docs/limits.md): النشر، والمعاملات، والفهارس، والاستعلام، والمؤشرات،
   والتجميع، وBSON، وأسماء النطاقات، والمتانة، والبروتوكول.
+- [سجل التغييرات](CHANGELOG.md): ما تغيّر في كل إصدار.
 
 ## التحقق
 
