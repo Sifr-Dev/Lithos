@@ -127,13 +127,14 @@ jobs:
       - name: Attach assets to the GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
           VERSION: ${{ github.ref_name }}
         run: |
           set -euo pipefail
-          if gh release view "$VERSION" >/dev/null 2>&1; then
-            gh release upload "$VERSION" dist/* --clobber
+          if gh release view "$VERSION" --repo "$GH_REPO" >/dev/null 2>&1; then
+            gh release upload "$VERSION" dist/* --clobber --repo "$GH_REPO"
           else
-            gh release create "$VERSION" dist/* \
+            gh release create "$VERSION" dist/* --repo "$GH_REPO" \
               --title "$VERSION" \
               --generate-notes
           fi
