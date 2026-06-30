@@ -4,6 +4,7 @@
 
 [![CI](https://github.com/Sifr-Dev/Lithos/actions/workflows/ci.yml/badge.svg)](https://github.com/Sifr-Dev/Lithos/actions/workflows/ci.yml)
 ![Go](https://img.shields.io/badge/go-1.24%2B-00ADD8)
+![Version](https://img.shields.io/badge/version-0.2.0-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 **English** | [العربية](README.ar.md)
@@ -195,6 +196,7 @@ The full boundary list is in [docs/limits.md](docs/limits.md).
   machine, with the exact reproduction commands.
 - [Limits](docs/limits.md): deployment, transaction, index, query, cursor,
   aggregation, BSON, namespace, durability and protocol limits.
+- [Changelog](CHANGELOG.md): what changed in each release.
 
 ## Verification
 
