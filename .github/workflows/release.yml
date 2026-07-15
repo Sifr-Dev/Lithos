@@ -84,7 +84,7 @@ jobs:
             test -f "dist/${stage}/${bin}${ext}"
           done
 
-          cp README.md README.ar.md LICENSE "dist/${stage}/"
+          cp README.md README.ar.md CHANGELOG.md LICENSE "dist/${stage}/"
 
           if [ "$GOOS" = "windows" ]; then
             find "dist/${stage}" -exec touch -t 198001010000.00 {} +
@@ -127,6 +127,7 @@ jobs:
       - name: Attach assets to the GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
           VERSION: ${{ github.ref_name }}
         run: |
           set -euo pipefail
