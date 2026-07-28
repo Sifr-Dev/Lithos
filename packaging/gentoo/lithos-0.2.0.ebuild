@@ -7,10 +7,6 @@ inherit go-module
 
 DESCRIPTION="Document database with a BSON codec, a WAL and a MongoDB OP_MSG subset"
 HOMEPAGE="https://github.com/Sifr-Dev/Lithos"
-# The v0.2.0 tag is not published yet. The hash below is the codeload archive
-# for that tag at commit 8636bf40780080e884e085756c0841c83d44545e; the
-# reproduction method was validated byte-for-byte against the published
-# v0.1.0 tag archive. Update this comment when the tag exists.
 SRC_URI="https://github.com/Sifr-Dev/Lithos/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
 
 LICENSE="MIT"

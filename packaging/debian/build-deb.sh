@@ -5,10 +5,14 @@
 # debian/ directory at the source root. This script copies the committed tree
 # to a scratch directory, drops packaging/debian in place as debian/, builds a
 # binary-only package and leaves the artefacts in packaging/debian/output/.
+#
+# Pass a git ref to build that revision instead of the working tree's HEAD,
+# for example: packaging/debian/build-deb.sh v0.2.0
 set -eu
 
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 repo=$(CDPATH= cd -- "$here/../.." && pwd)
+ref=${1:-HEAD}
 root=$(mktemp -d "${TMPDIR:-/tmp}/lithos-deb.XXXXXX")
 src=$root/src
 out=$here/output
@@ -19,7 +23,7 @@ cleanup() {
 trap cleanup EXIT INT TERM
 
 mkdir -p "$src" "$out"
-git -C "$repo" archive --format=tar HEAD | tar -x -C "$src"
+git -C "$repo" archive --format=tar "$ref" | tar -x -C "$src"
 cp -R "$here" "$src/debian"
 rm -rf "$src/debian/output"
 
