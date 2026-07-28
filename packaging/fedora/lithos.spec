@@ -56,3 +56,4 @@ install -Dpm0644 docs/verification.md %{buildroot}%{_docdir}/%{name}/verificatio
 %changelog
 * Thu Dec 03 2026 Mohamed Salahy <264395179+mohamedsalahi@users.noreply.github.com> - 0.2.0-1
 - Initial RPM packaging.
+- Built from the v0.2.0 tag archive.

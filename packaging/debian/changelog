@@ -2,5 +2,6 @@ lithos (0.2.0) unstable; urgency=medium
 
   * Initial Debian packaging.
   * Install lithosd, lithos and lithos-bench into /usr/bin.
+  * Built from the v0.2.0 tag archive.
 
  -- Mohamed Salahy <264395179+mohamedsalahi@users.noreply.github.com>  Thu, 03 Dec 2026 00:00:00 +0000
