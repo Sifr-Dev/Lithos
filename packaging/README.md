@@ -40,6 +40,11 @@ storage packages but no `lithos`, `lithosd` or `lithos-bench` commands. It
 therefore cannot produce the binaries this packaging installs, which is why
 `v0.2.0` is the first tag the recipes target.
 
+The recipes were corrected on `main` after the tag was published, because the
+archive hashes only exist once the tag exists. The `packaging/` copy inside the
+`v0.2.0` source archive therefore still carries the pre-tag placeholder hash;
+use the recipes from `main`, which is what this document describes.
+
 ## Channels
 
 | Channel | Files | Artefact | Status |
