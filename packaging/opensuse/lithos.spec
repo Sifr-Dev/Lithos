@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:           lithos
-Version:        0.2.0
+Version:        0.2.1
 Release:        0
 Summary:        Document database with a BSON codec, WAL and MongoDB OP_MSG subset
 License:        MIT
@@ -59,6 +59,8 @@ install -Dpm0644 docs/verification.md %{buildroot}%{_docdir}/%{name}/verificatio
 %{_docdir}/%{name}/verification.md
 
 %changelog
+* Thu Dec 03 2026 Mohamed Salahy <264395179+mohamedsalahi@users.noreply.github.com> - 0.2.1-0
+- Rebuild from the v0.2.1 tag archive.
 * Thu Dec 03 2026 Mohamed Salahy <264395179+mohamedsalahi@users.noreply.github.com> - 0.2.0-0
 - Initial openSUSE RPM packaging.
 - Built from the v0.2.0 tag archive.

@@ -7,7 +7,7 @@
 # binary-only package and leaves the artefacts in packaging/debian/output/.
 #
 # Pass a git ref to build that revision instead of the working tree's HEAD,
-# for example: packaging/debian/build-deb.sh v0.2.0
+# for example: packaging/debian/build-deb.sh v0.2.1
 set -eu
 
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
