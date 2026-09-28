@@ -196,6 +196,8 @@ The full boundary list is in [docs/limits.md](docs/limits.md).
   machine, with the exact reproduction commands.
 - [Limits](docs/limits.md): deployment, transaction, index, query, cursor,
   aggregation, BSON, namespace, durability and protocol limits.
+- [Arabic editions](docs/ar/architecture.md): the same four documents in
+  Arabic.
 - [Changelog](CHANGELOG.md): what changed in each release.
 
 ## Verification
