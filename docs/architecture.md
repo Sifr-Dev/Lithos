@@ -1,5 +1,7 @@
 # Architecture
 
+**English** | [العربية](ar/architecture.md)
+
 Lithos is one process holding one data directory. The process contains an
 engine, the server and one collection object per namespace. There is no
 supervisor, no metadata service and no external dependency.

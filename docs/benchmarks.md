@@ -1,6 +1,8 @@
 # Benchmarks
 
-Measured on 2025-09-10 on the machine that builds this repository:
+**English** | [العربية](ar/benchmarks.md)
+
+Measured on 2025-11-12 on the machine that builds this repository:
 
 - AMD Ryzen 7 7435HS, 16 logical CPUs
 - 15 GiB RAM, Linux, XFS on LVM

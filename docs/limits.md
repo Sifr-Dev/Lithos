@@ -1,5 +1,7 @@
 # Limits
 
+**English** | [العربية](ar/limits.md)
+
 Lithos is a single-node document database. These are the boundaries of the
 current design, not configuration choices.
 

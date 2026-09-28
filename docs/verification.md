@@ -1,7 +1,9 @@
 # Verification
 
+**English** | [العربية](ar/verification.md)
+
 Every claim below comes from a command run in this repository on
-2025-09-18, Go 1.27.4, linux/amd64, AMD Ryzen 7 7435HS.
+2025-11-12, Go 1.27.4, linux/amd64, AMD Ryzen 7 7435HS.
 
 ## Build and static checks
 
