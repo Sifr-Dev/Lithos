@@ -8,3 +8,6 @@
 *.prof
 *.test
 /packaging/debian/output/
+
+# generated dependencies
+node_modules/
