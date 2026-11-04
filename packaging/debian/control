@@ -1,7 +1,7 @@
 Source: lithos
 Section: database
 Priority: optional
-Maintainer: Mohamed Salahy <264395179+mohamedsalahi@users.noreply.github.com>
+Maintainer: Mohamed Salahy <salahy@tutanota.com>
 Build-Depends: golang-any (>= 2:1.24~)
 Standards-Version: 4.7.0
 Homepage: https://github.com/Sifr-Dev/Lithos
