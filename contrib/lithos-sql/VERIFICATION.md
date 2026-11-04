@@ -1,13 +1,13 @@
 # Verification — 2025-11-18
 
-Built against the local Lithos checkout at `/home/sifr/Workspaces/sifr/repos/Lithos`
+Built against the local Lithos checkout at `$HOME/repos/Lithos`
 (no changes made there).
 
 ## Commands
 
 ```
 cd lithos-sql && go test ./...                    # all packages ok, 45 test funcs
-cd /home/sifr/Workspaces/sifr/repos/Lithos \
+cd $HOME/repos/Lithos \
   && go build -o /tmp/opencode/lithosd ./cmd/lithosd
 cd lithos-sql && go build -o /tmp/opencode/lithos-sql ./cmd/lithos-sql
 
