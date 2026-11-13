@@ -1,6 +1,6 @@
 # Lithos benchmark results
 
-- Date: 2025-09-10
+- Date: 2025-11-12
 - Host: AMD Ryzen 7 7435HS, 16 logical CPUs, linux/amd64
 - Go: go1.27.4-X:nodwarf5
 - Mode: in-process engine and server, client over loopback TCP; one synchronous client
@@ -27,3 +27,4 @@ Documents after deletes: 18000.
 - latency is per OP_MSG round trip and includes cursor draining
 - The collection-scan workload is intentionally unindexed and grows linearly with collection size; indexed workloads do not.
 - Latency percentiles are nearest-rank over the sample counts shown.
+
