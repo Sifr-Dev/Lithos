@@ -125,10 +125,10 @@ func TestUnmarshalRejectsUnsupportedType(t *testing.T) {
 	// minimal well-formed frame around an unsupported type instead.
 	bad := []byte{
 		0x0A, 0x00, 0x00, 0x00, // length 10
-		0x13,                   // unsupported type
-		'a', 0x00,              // key "a"
-		0x00, 0x00,             // two bytes of payload
-		0x00,                   // terminator
+		0x13,      // unsupported type
+		'a', 0x00, // key "a"
+		0x00, 0x00, // two bytes of payload
+		0x00, // terminator
 	}
 	if _, _, err := Unmarshal(bad); err == nil {
 		t.Fatal("expected an error for an unsupported type")
