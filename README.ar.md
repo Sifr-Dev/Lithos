@@ -159,7 +159,7 @@ make build
 
 ترتيب الملفات على القرص:
 
-```
+```text
 lithos-data/
   app/
     users/
@@ -211,7 +211,7 @@ make help
 
 ### أوامر CLI (`lithos`)
 
-```
+```text
 lithos [-addr host:port] <command> [args]
 
   ping
