@@ -1,21 +1,23 @@
 <div dir="rtl" align="right">
 
-<img src="assets/negative-mark.svg" alt="Negative" width="64" />
-
 # Lithos
-
-قاعدة بيانات مستندات مكتوبة بلغة Go، مع مُرمِّز BSON داخل المستودع، وسجل كتابة
-مسبق (WAL) محمي بـ CRC، ولقطات checkpoint، وفهارس مرتّبة، ومخطِّط استعلامات قابل
-للتفسير (explain)، وتجميع (aggregation)، ومجموعة فرعية صغيرة من بروتوكول
-`OP_MSG` في MongoDB.
 
 [![CI](https://github.com/Sifr-Dev/Lithos/actions/workflows/ci.yml/badge.svg)](https://github.com/Sifr-Dev/Lithos/actions/workflows/ci.yml)
 ![Go](https://img.shields.io/badge/go-1.24%2B-00ADD8)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-**اللغات:** [English](README.md) | العربية
+[English](README.md) | **العربية**
 
-Negative — SIFR Engineering Renaissance
+قاعدة بيانات مستندات بلغة Go، بُنيت لدراسة المتانة وتخطيط الاستعلامات. تخزّن
+مستندات BSON، وتحمي الكتابة بسجل كتابة مسبقة (WAL) يُفحص بـ CRC ولقطات، ولديها
+فهارس مرتبة، وتشرح خطط استعلاماتها، وتدعم التجميع، وتتحدث مجموعة فرعية صغيرة من
+بروتوكول MongoDB (OP_MSG).
+
+يتطلب Go بإصدار 1.24 أو أحدث. بلا Docker وبلا خدمات خارجية وبلا حزم Go من طرف
+ثالث.
+
+هي ليست MongoDB وليست للإنتاج. لا توجد مصادقة ولا TLS: لا تعرّضها على شبكة غير
+موثوقة.
 
 ## ما هو Lithos
 
@@ -25,9 +27,6 @@ Lithos قاعدة بيانات مستندات تعمل ضمن عملية واح�
 محدودة عمدًا من بروتوكول `OP_MSG` في MongoDB، لذلك يستطيع العميل Go المرفق
 وأدوات بسيطة على شكل أدوات Mongo من الإدراج والاستعلام والفهرسة والتجميع عبر
 TCP.
-
-هذا المشروع دراسة هندسية في المتانة وتخطيط الاستعلامات، وليس بديلًا عن MongoDB.
-مصفوفة الميزات أدناه هي القائمة المرجعية لما يعمل فعلًا.
 
 ## القدرات الحالية
 
@@ -121,13 +120,19 @@ TCP.
 | مشغلات MongoDB الرسمية | غير مُتحقَّق منها | مجموعة فرعية من البروتوكول فقط؛ مُختبَرة بالعميل Go المرفق |
 | `$group: {$count: ...}` | امتداد Lithos | ليست صيغة MongoDB صحيحة؛ `$sum: 1` تعمل أيضًا |
 
-## البدء السريع
+## التثبيت
 
-يتطلب Go 1.24 أو أحدث. لا Docker ولا خدمات خارجية ولا وحدات Go من طرف ثالث.
+من المصدر:
 
 ```sh
-make build
+git clone https://github.com/Sifr-Dev/Lithos.git
+cd Lithos
+make build           # ينشئ bin/lithosd (الخادم) وbin/lithos (العميل)
+```
 
+## البدء السريع
+
+```sh
 # Terminal 1
 ./bin/lithosd -dir ./lithos-data -addr 127.0.0.1:27017 -sync always
 
@@ -167,7 +172,7 @@ lithos-data/
       data.snap    latest checkpoint (documents + index definitions)
 ```
 
-## التنصيب والإعداد
+## البناء والأوامر
 
 لا توجد خطوة تنصيب نظامية: المشروع وحدة Go واحدة دون اعتماديات خارجية، ويُبنى
 إلى ثلاثة برامج تنفيذية في `bin/`:
@@ -304,8 +309,6 @@ docs, err := c.Find("app", "users", client.FindOptions{
 المجموعة لا يبدأ بنقطة ولا يستخدم `system.` ولا يتجاوز 120 حرفًا.
 
 ## التحقق
-
-نُفِّذت الأوامر التالية على هذه الآلة في 2026-11-29 (Go 1.27.4، Linux):
 
 ```sh
 go build ./...
@@ -468,7 +471,7 @@ Microbenchmarks في Go (`Benchmark*`، 20,000 مستند، `sync=never`): إد�
 - حزمة `client` غير قابلة للاستيراد من وحدة خارجية لأنها تعتمد على
   `internal/bson`؛ استخدم CLI أو `OP_MSG` مباشرة من خارج المستودع.
 
-## خارطة الطريق (غير منفَّذة)
+## ما لا يفعله
 
 هذه أعمال مستقبلية صريحة، وليست ميزات:
 
