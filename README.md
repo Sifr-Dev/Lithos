@@ -1,4 +1,4 @@
-<img src="assets/mark.svg" alt="" width="120" align="right">
+<p align="center"><img src="assets/brand/product.svg" alt="Lithos" width="64" height="64"></p>
 
 # Lithos
 
@@ -207,6 +207,8 @@ go test -race -count=1 ./...
 `go build` and `go vet` are clean. `go test -race` passes for `internal/bson`,
 `internal/storage`, `internal/engine` and `internal/wire`. There are 40 test
 functions; 39 run normally and the crash helper runs in a child process.
+
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://sifr.is-a.dev/p/lithos/">Lithos</a> · part of <a href="https://sifr.is-a.dev">Sifr</a></sub></p>
 
 ## License
 
