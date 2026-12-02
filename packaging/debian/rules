@@ -1,0 +1,42 @@
+#!/usr/bin/make -f
+
+# The three Lithos binaries are pure Go and are built without cgo, so this
+# package does not use debhelper: a plain makefile is enough and keeps the
+# Build-Depends list to the Go toolchain.
+
+export CGO_ENABLED = 0
+export GO111MODULE = on
+export GOFLAGS = -trimpath
+
+VERSION := $(shell dpkg-parsechangelog -SVersion)
+LDFLAGS := -s -w -X main.version=$(VERSION)
+PACKAGE_DIR := debian/lithos
+DOC_DIR := $(PACKAGE_DIR)/usr/share/doc/lithos
+
+%:
+	@echo "unknown target '$*'; use build, binary or clean" >&2
+	@exit 1
+
+.PHONY: build binary clean
+
+build:
+	mkdir -p build
+	go build -buildvcs=false -ldflags "$(LDFLAGS)" -o build/lithosd ./cmd/lithosd
+	go build -buildvcs=false -ldflags "$(LDFLAGS)" -o build/lithos ./cmd/lithos
+	go build -buildvcs=false -ldflags "$(LDFLAGS)" -o build/lithos-bench ./cmd/lithos-bench
+
+binary: build
+	install -Dm0755 build/lithosd $(PACKAGE_DIR)/usr/bin/lithosd
+	install -Dm0755 build/lithos $(PACKAGE_DIR)/usr/bin/lithos
+	install -Dm0755 build/lithos-bench $(PACKAGE_DIR)/usr/bin/lithos-bench
+	install -Dm0644 README.md $(DOC_DIR)/README.md
+	install -Dm0644 docs/architecture.md $(DOC_DIR)/architecture.md
+	install -Dm0644 docs/limits.md $(DOC_DIR)/limits.md
+	install -Dm0644 docs/verification.md $(DOC_DIR)/verification.md
+	install -Dm0644 debian/copyright $(DOC_DIR)/copyright
+	install -d $(PACKAGE_DIR)/DEBIAN
+	dpkg-gencontrol -plithos -P$(CURDIR)/$(PACKAGE_DIR)
+	dpkg-deb --build --root-owner-group $(PACKAGE_DIR) ..
+
+clean:
+	rm -rf build $(PACKAGE_DIR)
