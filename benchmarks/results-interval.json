@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T04:37:29Z",
+  "generated_at": "2026-12-02T05:33:55Z",
   "hardware": {
     "cpu": "AMD Ryzen 7 7435HS",
     "logical_cpus": 16,
@@ -10,36 +10,38 @@
     "docs": 20000,
     "batch_size": 500,
     "wal_sync": "interval",
-    "seed": 42,
     "query_samples": 300,
     "update_ops": 2000,
     "delete_ops": 2000,
     "payload_bytes": 120
   },
   "results": {
-    "insert_docs_per_second": 153922.61905123806,
+    "insert_docs_per_second": 132730.43805862675,
+    "insert_elapsed_seconds": 0.150681338,
     "indexed_equality": {
-      "p50_us": 20,
-      "p95_us": 29,
+      "p50_us": 24,
+      "p95_us": 44,
       "samples": 300
     },
     "indexed_range_sort_limit": {
-      "p50_us": 30,
-      "p95_us": 64,
+      "p50_us": 38,
+      "p95_us": 79,
       "samples": 300
     },
     "collection_scan": {
-      "p50_us": 2548,
-      "p95_us": 3652,
+      "p50_us": 4300,
+      "p95_us": 6351,
       "samples": 100
     },
     "aggregation": {
-      "p50_us": 2722,
-      "p95_us": 4432,
+      "p50_us": 4931,
+      "p95_us": 8365,
       "samples": 20
     },
-    "update_ops_per_second": 29860.903432675088,
-    "delete_ops_per_second": 38154.03091327339,
+    "update_ops_per_second": 26165.468170479853,
+    "update_elapsed_seconds": 0.076436622,
+    "delete_ops_per_second": 30623.69284681064,
+    "delete_elapsed_seconds": 0.06530891,
     "final_documents": 18000,
     "data_dir_bytes": 4728093
   },

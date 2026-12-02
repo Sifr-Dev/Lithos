@@ -10,13 +10,13 @@
 
 | workload | operations | elapsed | rate | p50 | p95 |
 |---|---:|---:|---:|---:|---:|
-| insertMany | 20000 docs | - | 103899 docs/s | - | - |
-| indexed equality (k = value) | 300 | - | - | 21 µs | 35 µs |
-| indexed range + sort + limit 10 | 300 | - | - | 31 µs | 56 µs |
-| collection scan (unindexed payload =) | 100 | - | - | 2.48 ms | 3.56 ms |
-| updateOne ($inc by _id) | 2000 | - | 804 ops/s | - | - |
-| deleteOne (by _id) | 2000 | - | 825 ops/s | - | - |
-| aggregation ($match + $group), 20 groups | 20 | - | - | 2.96 ms | 4.01 ms |
+| insertMany | 20000 docs | 0.235s | 84928 docs/s | - | - |
+| indexed equality (k = value) | 300 | - | - | 24 µs | 46 µs |
+| indexed range + sort + limit 10 | 300 | - | - | 38 µs | 76 µs |
+| collection scan (unindexed payload =) | 100 | - | - | 3.37 ms | 5.12 ms |
+| updateOne ($inc by _id) | 2000 | 3.705s | 540 ops/s | - | - |
+| deleteOne (by _id) | 2000 | 3.523s | 568 ops/s | - | - |
+| aggregation ($match + $group), 20 groups | 20 | - | - | 3.88 ms | 5.24 ms |
 
 Documents after deletes: 18000.
 
