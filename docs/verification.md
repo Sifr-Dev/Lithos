@@ -24,10 +24,10 @@ go test -race -count=1 ./...
 ?   	github.com/Sifr-Dev/Lithos/cmd/lithos	[no test files]
 ?   	github.com/Sifr-Dev/Lithos/cmd/lithos-bench	[no test files]
 ?   	github.com/Sifr-Dev/Lithos/cmd/lithosd	[no test files]
-ok  	github.com/Sifr-Dev/Lithos/internal/bson	1.015s
-ok  	github.com/Sifr-Dev/Lithos/internal/engine	6.719s
-ok  	github.com/Sifr-Dev/Lithos/internal/storage	1.117s
-ok  	github.com/Sifr-Dev/Lithos/internal/wire	2.328s
+ok  	github.com/Sifr-Dev/Lithos/internal/bson	1.012s
+ok  	github.com/Sifr-Dev/Lithos/internal/engine	4.400s
+ok  	github.com/Sifr-Dev/Lithos/internal/storage	1.048s
+ok  	github.com/Sifr-Dev/Lithos/internal/wire	1.535s
 ```
 
 There are 40 test functions. Thirty-nine run normally in the four packages
