@@ -4,6 +4,11 @@ All notable changes to Lithos are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1] - 2026-12-03
+
+Patch release: no functional change; the release workflow now checks out before
+publishing so the tag builds its own release without manual upload.
+
 ## [0.2.0] - 2026-12-03
 
 The first release that ships runnable binaries. The `v0.1.0` tag contains the

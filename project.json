@@ -1,6 +1,6 @@
 {
   "name": "Lithos",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Document database with an in-repo BSON codec, WAL recovery, indexes, explain plans and a MongoDB OP_MSG subset",
   "stack": [
     "go"
