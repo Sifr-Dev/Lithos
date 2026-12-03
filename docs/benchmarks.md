@@ -1,5 +1,7 @@
 # Benchmarks
 
+**English** | [العربية](ar/benchmarks.md)
+
 Measured on 2026-12-02 on the machine that builds this repository:
 
 - AMD Ryzen 7 7435HS, 16 logical CPUs
