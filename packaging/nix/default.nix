@@ -5,7 +5,7 @@ in
 , buildGoModule
 , src ? fetchTarball {
     url = "https://github.com/Sifr-Dev/Lithos/archive/refs/tags/v${version}.tar.gz";
-    sha256 = "525259a19ca6a06571fe953e810675101c86be9fbd63ab5bbcaea74998ac13c2";
+    sha256 = "0yp8a905zm575da74d6yg872hfb6ys4gkxvszyy0j490518xi0il";
   }
 }:
 
