@@ -1,11 +1,11 @@
 let
-  version = "0.2.0";
+  version = "0.2.1";
 in
 { lib
 , buildGoModule
 , src ? fetchTarball {
     url = "https://github.com/Sifr-Dev/Lithos/archive/refs/tags/v${version}.tar.gz";
-    sha256 = "0yp8a905zm575da74d6yg872hfb6ys4gkxvszyy0j490518xi0il";
+    sha256 = "1y4fp1189554ff8qkny1z88dcam3g6hs0gqba421qz1q73mj1sh0";
   }
 }:
 
