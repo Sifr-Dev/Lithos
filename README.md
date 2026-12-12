@@ -45,8 +45,8 @@ make build
 ```
 
 This writes three binaries: `bin/lithosd` (server), `bin/lithos` (CLI) and
-`bin/lithos-bench` (benchmark runner). Prebuilt binaries are attached to the
-GitHub Releases page; the source build above is the reference.
+`bin/lithos-bench` (benchmark runner). Build from source as above; no prebuilt
+binaries are published for this version.
 
 ## Quick start
 
