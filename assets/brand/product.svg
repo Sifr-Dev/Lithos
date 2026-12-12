@@ -1,15 +1,1 @@
-<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g clip-path="url(#clip0_4_5603)">
-<path d="M64 0H0V64H64V0Z" fill="#020307"/>
-<path d="M64 0H0V64H64V0Z" fill="#E8EDE9"/>
-<path d="M9.33331 10.6667H54.6666V22.9334H9.33331V10.6667Z" fill="#020307"/>
-<path d="M9.33331 26.6667H54.6666V38.9334H9.33331V26.6667Z" fill="#020307"/>
-<path d="M9.33331 42.6667H54.6666V54.9334H9.33331V42.6667Z" fill="#020307"/>
-<path d="M32 36.8C34.2091 36.8 36 35.0091 36 32.8C36 30.5908 34.2091 28.8 32 28.8C29.7909 28.8 28 30.5908 28 32.8C28 35.0091 29.7909 36.8 32 36.8Z" fill="#E8EDE9"/>
-</g>
-<defs>
-<clipPath id="clip0_4_5603">
-<rect width="64" height="64" fill="white"/>
-</clipPath>
-</defs>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="512" height="512" role="img" aria-label="lithos emblem"><rect x="2" y="2" width="96" height="96" rx="2" fill="#FFFFFF" stroke="#11131A" stroke-width="4"/><rect x="32" y="18" width="36" height="14" fill="#DC3522"/><rect x="24" y="42" width="52" height="14" fill="#008484"/><rect x="16" y="66" width="68" height="16" fill="#0D0F17"/></svg>
