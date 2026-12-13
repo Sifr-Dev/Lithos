@@ -95,7 +95,7 @@ N bytes  BSON payload
 
 تعمل خط الأنابيب في الذاكرة. ويُنفّذ `$match` البادئ عبر مخطِّط الاستعلام، فيمكنه استخدام فهرس. والمراحل الباقية هي `$project` و`$sort` و`$limit` و`$skip` و`$group` و`$unwind` و`$count` و`$addFields`/`$set`. ومجمّعات `$group` هي `$sum` و`$avg` و`$min` و`$max` و`$count` (امتداد Lithos) و`$first` و`$last` و`$push` و`$addToSet`.
 
-لا انسكاب إلى القرص ولا `$lookup` ولا `$facet` ولا مرحلة نوافذ ولا مرحلة JavaScript. راجع [الحدود](limits.md).
+لا انسكاب إلى القرص ولا `$lookup` ولا `$facet` ولا مرحلة نوافذ ولا مرحلة JavaScript. راجع .
 
 ## نموذج التزامن
 

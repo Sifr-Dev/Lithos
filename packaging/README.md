@@ -204,12 +204,3 @@ The `v0.2.0` build printed `0.2.0` (`lithosd -version` printed `lithosd
 on `/nix/var/nix/db/big-lock`; the local `--store` above is the only way to
 build. It has no room left for the `v0.2.1` build, so only the hash was checked
 for this release.
-
-## Not done
-
-- No AUR package and no submission to any distribution.
-- Debian: no source package (`.dsc`) or signing; only the binary package was
-  built.
-- Fedora/openSUSE: no mock/osc build and no GPG signature.
-- Gentoo: no Portage run and no `pkgcheck`.
-- Nix: no Hydra/CI build.
