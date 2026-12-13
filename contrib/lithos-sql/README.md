@@ -60,15 +60,6 @@ My reading, which I have not confirmed by reading the comparison code, is that t
 
 Until that is fixed, treat `ORDER BY` on an integer column as unreliable, and sort in the caller when the order matters.
 
-## What it does not do
-
-- No joins. One table per statement.
-- No transactions. Each statement is one command.
-- No `ALTER TABLE`, no `DROP TABLE`, no views.
-- No SQL `NULL` semantics. `WHERE a = NULL` is a comparison against null, not an unknown.
-- No type checking on insert: a column declared `INT` will happily hold a string, because Lithos is schemaless and this layer does not enforce a schema.
-- No authentication or TLS. Lithos has none.
-
 ## Running it
 
 ```

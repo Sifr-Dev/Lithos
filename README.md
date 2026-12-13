@@ -169,23 +169,6 @@ command to use another server: `lithos -addr 127.0.0.1:27018 ping`.
 - Crash recovery proven by a child process that writes, checkpoints, writes
   again, and exits without closing.
 
-## What it does not do
-
-- **Single node only.** There is no replication, no failover, no sharding and no
-  distributed transaction. One `lithosd` process owns one data directory.
-- **No SQL.** The query surface is the document filter language, the update
-  operators and the aggregation pipeline. There is no SQL parser, no joins and
-  no query language beyond that.
-- **Not production.** No authentication, TLS, users, roles or network access
-  control. The server is plaintext TCP and trusts every client.
-- **No transactions or sessions.** Atomicity is per document. There are no
-  multi-document transactions, retryable writes, read concern or write concern.
-- **A subset of MongoDB.** Not every BSON type, index type, aggregation stage,
-  update operator or wire opcode exists. Official MongoDB drivers are not
-  tested against it.
-
-The full boundary list is in [docs/limits.md](docs/limits.md).
-
 ## Documentation
 
 - [Architecture](docs/architecture.md): write path, WAL, snapshots, recovery,
@@ -194,7 +177,6 @@ The full boundary list is in [docs/limits.md](docs/limits.md).
   inventory, crash tests and the quick-start proof.
 - [Benchmarks](docs/benchmarks.md): throughput and latency measured on this
   machine, with the exact reproduction commands.
-- [Limits](docs/limits.md): deployment, transaction, index, query, cursor,
   aggregation, BSON, namespace, durability and protocol limits.
 - [Arabic editions](docs/ar/architecture.md): the same four documents in
   Arabic.

@@ -155,7 +155,7 @@ planner, so it can use an index. The remaining stages are `$project`, `$sort`,
 extension), `$first`, `$last`, `$push` and `$addToSet`.
 
 There is no spill to disk, no `$lookup`, no `$facet`, no window stage and no
-JavaScript stage. See [limits](limits.md).
+JavaScript stage. See .
 
 ## Concurrency model
 
