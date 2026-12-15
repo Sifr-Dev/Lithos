@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/brand/product.svg" alt="Lithos" width="64" height="64"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Sifr-Dev/lithos/main/.github/banner.svg" alt="Lithos" width="72" height="72"></p>
 
 # Lithos
 
