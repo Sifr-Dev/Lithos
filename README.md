@@ -177,8 +177,7 @@ command to use another server: `lithos -addr 127.0.0.1:27018 ping`.
   inventory, crash tests and the quick-start proof.
 - [Benchmarks](docs/benchmarks.md): throughput and latency measured on this
   machine, with the exact reproduction commands.
-  aggregation, BSON, namespace, durability and protocol limits.
-- [Arabic editions](docs/ar/architecture.md): the same four documents in
+- [Arabic editions](docs/ar/architecture.md): the same three documents in
   Arabic.
 - [Changelog](CHANGELOG.md): what changed in each release.
 
@@ -198,4 +197,5 @@ functions; 39 run normally and the crash helper runs in a child process.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). For reporting security issues, see
+[SECURITY.md](SECURITY.md).
