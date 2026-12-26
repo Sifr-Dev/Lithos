@@ -1,4 +1,4 @@
-# Copyright 2026 Mohamed Salahy
+# Copyright 2026 Mohamed Abdullah Salahi
 # Distributed under the terms of the MIT license.
 
 EAPI=8

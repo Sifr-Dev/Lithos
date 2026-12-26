@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Please report security issues privately by email to
-**Mohamedabdullahsalahi@gmail.com**. Please do not open a public issue for a
+**mohamed@salahi.dev**. Please do not open a public issue for a
 suspected vulnerability.
 
 Include, where possible:
