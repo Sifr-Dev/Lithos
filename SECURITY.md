@@ -23,8 +23,8 @@ untrusted network.
 
 Reports about missing authentication or TLS on their own are therefore
 expected behaviour, not vulnerabilities. Reports that show a way to escape
-that intended boundary — for example data corruption or disclosure caused by
-malformed input from a client that can already connect — are in scope.
+that intended boundary - for example data corruption or disclosure caused by
+malformed input from a client that can already connect - are in scope.
 
 ## Supported versions
 

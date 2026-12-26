@@ -1,4 +1,4 @@
-# Verification — 2025-11-18
+# Verification - 2025-11-18
 
 Built against the local Lithos checkout at `$HOME/repos/Lithos`
 (no changes made there).
@@ -8,17 +8,17 @@ Built against the local Lithos checkout at `$HOME/repos/Lithos`
 ```
 cd lithos-sql && go test ./...                    # all packages ok, 45 test funcs
 cd $HOME/repos/Lithos \
-  && go build -o /tmp/opencode/lithosd ./cmd/lithosd
-cd lithos-sql && go build -o /tmp/opencode/lithos-sql ./cmd/lithos-sql
+  && go build -o /tmp/lithos/lithosd ./cmd/lithosd
+cd lithos-sql && go build -o /tmp/lithos/lithos-sql ./cmd/lithos-sql
 
-LITHOSD_BIN=/tmp/opencode/lithosd go test ./...
+LITHOSD_BIN=/tmp/lithos/lithosd go test ./...
 # ok bson, driver, sql, translate, wire; 4 live tests PASS
 # (TestLiveInsertFindCountDelete, TestLiveUpdate,
 #  TestLiveCursorDraining, TestLiveIndexAndAggregate)
 
-/tmp/opencode/lithosd -dir /tmp/opencode/lithos-data -addr 127.0.0.1:28112 &
+/tmp/lithos/lithosd -dir /tmp/lithos/lithos-data -addr 127.0.0.1:28112 &
 python3 sim/run_sim.py \
-  --lithos-sql /tmp/opencode/lithos-sql --addr 127.0.0.1:28112 \
+  --lithos-sql /tmp/lithos/lithos-sql --addr 127.0.0.1:28112 \
   --seeds 3 --ops 40
 # 3 seeds, 120 operations, 3 failing seed(s)  (exit 1)
 ```

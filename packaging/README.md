@@ -187,12 +187,12 @@ out of space. The archive was supplied through `fetchTarball` with the same
 `sha256` as the recipe, so the hash was exercised, not bypassed:
 
 ```sh
-nix-build --store /tmp/opencode/nixstore \
-  -I nixpkgs=/tmp/opencode/nixpkgs-nixos-25.11 \
+nix-build --store /tmp/lithos/nixstore \
+  -I nixpkgs=/tmp/lithos/nixpkgs-nixos-25.11 \
   --option sandbox false --no-out-link \
   -E 'with import <nixpkgs> {}; callPackage ./packaging/nix {
         src = builtins.fetchTarball {
-          url = "file:///tmp/opencode/lithos-0.2.1-codeload.tar.gz";
+          url = "file:///tmp/lithos/lithos-0.2.1-codeload.tar.gz";
           sha256 = "1y4fp1189554ff8qkny1z88dcam3g6hs0gqba421qz1q73mj1sh0";
         };
       }'
